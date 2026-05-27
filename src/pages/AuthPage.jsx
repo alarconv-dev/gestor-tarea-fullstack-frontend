@@ -32,7 +32,7 @@ export default function AuthPage({ onLogin }) {
       <div className="auth-card">
         <p className="eyebrow">Gestor de tareas</p>
         <h1>{mode === 'login' ? 'Inicia sesión' : 'Crea tu cuenta'}</h1>
-        <p className="subtitle">Gestiona tus tareas con autenticación y almacenamiento en MongoDB.</p>
+        <p className="subtitle">Gestiona tus tareas de forma segura.</p>
 
         <div className="toggle-row">
           <button

@@ -43,10 +43,10 @@ export default function TasksPage({ onLogout }) {
         const updatedTask = await tasksAPI.update(editingId, {
           title: form.title,
           description: form.description,
-          completed: tasks.find((task) => task._id === editingId)?.completed || false
+          completed: tasks.find((task) => task.id === editingId)?.completed || false
         });
 
-        setTasks((current) => current.map((task) => task._id === updatedTask._id ? updatedTask : task));
+        setTasks((current) => current.map((task) => task.id === updatedTask.id ? updatedTask : task));
         setEditingId(null);
       } else {
         const createdTask = await tasksAPI.create(form);
@@ -60,19 +60,19 @@ export default function TasksPage({ onLogout }) {
   };
 
   const startEdit = (task) => {
-    setEditingId(task._id);
+    setEditingId(task.id);
     setForm({ title: task.title, description: task.description || '' });
   };
 
   const handleToggle = async (task) => {
     try {
-      const updatedTask = await tasksAPI.update(task._id, {
+      const updatedTask = await tasksAPI.update(task.id, {
         title: task.title,
         description: task.description || '',
         completed: !task.completed
       });
 
-      setTasks((current) => current.map((item) => item._id === updatedTask._id ? updatedTask : item));
+      setTasks((current) => current.map((item) => item.id === updatedTask.id ? updatedTask : item));
     } catch (apiError) {
       setError(apiError.message);
     }
@@ -81,7 +81,7 @@ export default function TasksPage({ onLogout }) {
   const handleDelete = async (id) => {
     try {
       await tasksAPI.remove(id);
-      setTasks((current) => current.filter((task) => task._id !== id));
+      setTasks((current) => current.filter((task) => task.id !== id));
     } catch (apiError) {
       setError(apiError.message);
     }
@@ -154,7 +154,7 @@ export default function TasksPage({ onLogout }) {
               <div className="empty-state">No tienes tareas todavía. Crea la primera.</div>
             ) : (
               tasks.map((task) => (
-                <article key={task._id} className={task.completed ? 'task-card completed' : 'task-card'}>
+                <article key={task.id} className={task.completed ? 'task-card completed' : 'task-card'}>
                   <div>
                     <p className="task-title">{task.title}</p>
                     <p className="task-description">{task.description || 'Sin descripción'}</p>
@@ -164,7 +164,7 @@ export default function TasksPage({ onLogout }) {
                       {task.completed ? 'Marcar pendiente' : 'Completar'}
                     </button>
                     <button type="button" className="secondary-btn" onClick={() => startEdit(task)}>Editar</button>
-                    <button type="button" className="danger-btn" onClick={() => handleDelete(task._id)}>Eliminar</button>
+                    <button type="button" className="danger-btn" onClick={() => handleDelete(task.id)}>Eliminar</button>
                   </div>
                 </article>
               ))
