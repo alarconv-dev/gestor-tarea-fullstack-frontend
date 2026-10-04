@@ -30,9 +30,9 @@ export default function AuthPage({ onLogin }) {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <p className="eyebrow">Gestor de tareas</p>
+        <div className="auth-brand"><span className="brand-mark">t</span><span>taskflow</span></div>
         <h1>{mode === 'login' ? 'Inicia sesión' : 'Crea tu cuenta'}</h1>
-        <p className="subtitle">Gestiona tus tareas de forma segura.</p>
+        <p className="subtitle">Dale estructura a tu trabajo, un paso a la vez.</p>
 
         <div className="toggle-row">
           <button
@@ -60,6 +60,9 @@ export default function AuthPage({ onLogin }) {
                 value={form.name}
                 onChange={(event) => setForm({ ...form, name: event.target.value })}
                 placeholder="Tu nombre"
+                maxLength={80}
+                autoComplete="name"
+                required
               />
             </label>
           )}
@@ -71,6 +74,8 @@ export default function AuthPage({ onLogin }) {
               value={form.email}
               onChange={(event) => setForm({ ...form, email: event.target.value })}
               placeholder="correo@dominio.com"
+                maxLength={254}
+                autoComplete="email"
               required
             />
           </label>
@@ -82,11 +87,13 @@ export default function AuthPage({ onLogin }) {
               value={form.password}
               onChange={(event) => setForm({ ...form, password: event.target.value })}
               placeholder="••••••••"
+                minLength={mode === 'register' ? 12 : undefined}
+                autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
               required
             />
           </label>
 
-          {error && <p className="error">{error}</p>}
+          {error && <p className="error auth-error">{error}</p>}
 
           <button type="submit" className="primary-btn" disabled={loading}>
             {loading ? 'Procesando...' : mode === 'login' ? 'Entrar' : 'Registrarme'}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
+import { clearToken } from './api';
 import AuthPage from './pages/AuthPage';
 import TasksPage from './pages/TasksPage';
 
@@ -14,7 +15,7 @@ function App() {
   }, []);
 
   const handleLogout = () => {
-    localStorage.removeItem('task_token');
+    clearToken();
     setToken(null);
   };
 
@@ -23,7 +24,7 @@ function App() {
       <Routes>
         <Route
           path="/"
-          element={token ? <TasksPage token={token} onLogout={handleLogout} /> : <Navigate to="/auth" replace />}
+          element={token ? <TasksPage onLogout={handleLogout} /> : <Navigate to="/auth" replace />}
         />
         <Route
           path="/auth"

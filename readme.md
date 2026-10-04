@@ -1,31 +1,25 @@
-# 📋 Gestor de Tareas parte Frontend
+# Taskflow
 
-Una aplicación web full-stack diseñada para la gestión eficiente de tareas diarias, organizada mediante un sistema intuitivo de creación, edición, seguimiento y eliminación de pendientes.
+Interfaz React para organizar proyectos como carpetas y gestionar las tareas, prioridades, fechas límite, estados y anotaciones de cada usuario.
 
-## 🚀 Características Principales
+## Requisitos
 
-* **Gestión CRUD Completa:** Crea, lee, actualiza y elimina tareas en tiempo real.
-* **Estados de Tarea:** Clasificación clara entre tareas pendientes y completadas.
-* **Autenticación de Usuarios:** Registro e inicio de sesión seguro para la protección de datos personales.
-* **Interfaz Adaptativa:** Diseño totalmente *responsive* optimizado para dispositivos móviles y escritorio.
+- Node.js 20 o superior
+- API Taskflow iniciada en `http://localhost:4000`
 
-## 🛠️ Tecnologías Utilizadas
+## Ejecución
 
-* **Frontend:** React.js / HTML5 / CSS3 / JavaScript
-* **Despliegue:** Render / Vercel
+```bash
+npm install
+npm run dev
+```
 
-## 📦 Instalación y Configuración Local
+Vite inicia la aplicación en `http://localhost:3000`.
 
-Sigue estos pasos para ejecutar el proyecto en tu entorno local:
+## Flujo principal
 
-### Requisitos previos
-* [Node.js](https://nodejs.org/) instalado (versión 16+ recomendada).
+- Crea un proyecto para agrupar tareas o crea una tarea independiente.
+- Cada tarea conserva su estado (Pendiente, En proceso o Completado), prioridad y fecha límite.
+- Añade anotaciones cronológicas para registrar avances, incidencias y aclaraciones.
 
-### Pasos
-
-Antes de clonar el frontend asegurate de tener el backend en tu equipo de lo contrario no podras entrar a la interfaz el back lo encontraras en mi repositorio 
-
-1. **Clonar el repositorio:**
-   ```bash
-   git clone [https://github.com/alarconv-dev/gestor-tarea-fullstack-frontend.git](https://github.com/alarconv-dev/gestor-tarea-fullstack-frontend.git)
-   cd gestor-tarea-fullstack-frontend
+Los datos se guardan en el backend y las rutas privadas requieren iniciar sesión.

@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:4000/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
 function getAuthHeaders() {
   const token = localStorage.getItem('task_token');
@@ -10,15 +10,25 @@ function getAuthHeaders() {
 }
 
 async function request(path, options = {}) {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...options,
-    headers: getAuthHeaders()
-  });
+  let response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      ...options,
+      headers: { ...getAuthHeaders(), ...options.headers }
+    });
+  } catch {
+    throw new Error('No se pudo conectar con el servidor. Comprueba que el backend esté iniciado.');
+  }
 
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(data.message || 'Error en la solicitud');
+    if (response.status === 401) {
+      throw new Error('Tu sesión expiró o no es válida. Inicia sesión nuevamente.');
+    }
+
+    const message = data.message || data.error || `La solicitud falló (HTTP ${response.status}) en ${path}`;
+    throw new Error(message);
   }
 
   return data;
@@ -54,6 +64,26 @@ export const tasksAPI = {
     body: JSON.stringify(payload)
   }),
   remove: (id) => request(`/tasks/${id}`, {
+    method: 'DELETE'
+  }),
+  listNotes: (id) => request(`/tasks/${id}/notes`),
+  addNote: (id, body) => request(`/tasks/${id}/notes`, {
+    method: 'POST',
+    body: JSON.stringify({ body })
+  })
+};
+
+export const projectsAPI = {
+  list: () => request('/projects'),
+  create: (payload) => request('/projects', {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  }),
+  update: (id, payload) => request(`/projects/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(payload)
+  }),
+  remove: (id) => request(`/projects/${id}`, {
     method: 'DELETE'
   })
 };
